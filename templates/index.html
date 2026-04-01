@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inazuma Skill Visual Index</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/browser.css">
+</head>
+<body>
+    <div class="app">
+        <header>
+            <h1>Inazuma Eleven Victory Road - Skill Visual Index</h1>
+            <p>Automated skill scanner & recolor toolkit</p>
+        </header>
+        
+        <div class="controls">
+            <div class="scan-section">
+                <input type="text" id="gamePath" placeholder="Enter game directory path..." />
+                <button id="scanBtn">Scan Game Files</button>
+            </div>
+            <div class="filter-section">
+                <input type="text" id="searchInput" placeholder="Search skills..." />
+                <select id="typeFilter">
+                    <option value="">All Types</option>
+                    <option value="skill">Skills</option>
+                    <option value="effect">Effects</option>
+                    <option value="gt4_texture">Textures</option>
+                    <option value="text">Text Data</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="stats-bar">
+            <span id="stats">Loading...</span>
+        </div>
+        
+        <div class="main-content">
+            <div class="gallery" id="gallery">
+                <div class="loading">Loading skill index...</div>
+            </div>
+            
+            <div class="sidebar" id="sidebar">
+                <div class="panel" id="skillPanel" style="display:none;">
+                    <h3>Selected Skill</h3>
+                    <div class="skill-details">
+                        <h4 id="skillName">-</h4>
+                        <p class="skill-id" id="skillId">-</p>
+                        <p class="skill-type" id="skillType">-</p>
+                        <p class="skill-file" id="skillFile">-</p>
+                    </div>
+                    
+                    <div class="recolor-section">
+                        <h4>Recolor Preset</h4>
+                        <select id="presetSelect">
+                            <option value="">Select Preset...</option>
+                            <option value="fire">Fire (warm)</option>
+                            <option value="ice">Ice (cool)</option>
+                            <option value="wind">Wind (light)</option>
+                            <option value="darkness">Darkness (deep)</option>
+                        </select>
+                        <button id="applyPreset">Apply Recolor</button>
+                    </div>
+                    
+                    <div class="color-editor">
+                        <h4>Custom Colors</h4>
+                        <div class="color-inputs">
+                            <label>Original: <input type="color" id="origColor" value="#ff0000"></label>
+                            <label>Target: <input type="color" id="targetColor" value="#0000ff"></label>
+                        </div>
+                        <button id="addColor">Add Mapping</button>
+                    </div>
+                    
+                    <div class="texture-refs" id="textureRefs">
+                        <h4>Texture References</h4>
+                        <ul id="textureList"></ul>
+                    </div>
+                </div>
+                
+                <div class="panel presets-panel">
+                    <h3>Saved Presets</h3>
+                    <ul id="savedPresets"></ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="export-bar">
+            <button id="exportSelected" disabled>Export Selected</button>
+            <button id="exportAll" disabled>Export All</button>
+        </div>
+    </div>
+    
+    <div class="browser-modal" id="browserModal" style="display:none;">
+        <div class="browser-container">
+            <div class="browser-header">
+                <h2>Skill Browser</h2>
+                <button class="close-btn" onclick="closeBrowser()">&times;</button>
+            </div>
+            
+            <div class="browser-toolbar">
+                <input type="text" id="browserSearch" placeholder="Search by name, ID, attribute..." />
+                <select id="browserEffectFilter">
+                    <option value="">All Effect Types</option>
+                </select>
+                <select id="browserAttrFilter">
+                    <option value="">All Attributes</option>
+                </select>
+                <button onclick="loadBrowserIndex()">Search</button>
+            </div>
+            
+            <div class="browser-stats">
+                <span id="browserStats">Loading...</span>
+            </div>
+            
+            <div class="browser-grid" id="browserGrid">
+                <div class="loading">Loading skills...</div>
+            </div>
+        </div>
+    </div>
+    
+    <button class="browser-launch-btn" id="browserLaunchBtn" onclick="openBrowser()">Browse Skills</button>
+    
+    <script src="/static/app.js"></script>
+    <script src="/static/browser.js"></script>
+</body>
+</html>

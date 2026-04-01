@@ -1,0 +1,14 @@
+{
+  "name": "Inazuma Skill Recolor Toolkit v2",
+  "version": "2.0.0",
+  "description": "Automated Skill Visual Index + Recolor Toolkit for Inazuma Eleven Victory Road",
+  "game_path": "",
+  "scan_extensions": [".bin", ".gt4x", ".pak", ".dat", ".arc"],
+  "text_extensions": [".txt", ".json", ".str", ".csv"],
+  "texture_extensions": [".png", ".dds", ".tga", ".btx", ".gtx"],
+  "parallel_workers": 4,
+  "max_file_size_mb": 500,
+  "database_path": "./data/skill_database.json",
+  "export_path": "./output",
+  "log_level": "INFO"
+}
